@@ -6,6 +6,7 @@
 
 html, body {
 	height: 100%;
+	transition: background-color 0.3s, color 0.3s;
 }
 
 /* 添加黑暗模式的样式 */
@@ -33,7 +34,9 @@ body.dark-mode {
 	position: relative;
 	width: 100%;
 	max-width: 800px;
-	margin-bottom: 100px; /* 增大 margin-bottom 的值 */
+	margin-bottom: 20px; /* 增大 margin-bottom 的值 */
+	height: calc(100% - 100px);
+	overflow-y: auto;
 }
 
 .chat-bubble.blue {
@@ -57,6 +60,10 @@ body.dark-mode {
 	max-width: 60%; /* 设置最大宽度为60% */
 }
 
+.chat-bubble pre {
+    white-space: pre-wrap;
+}
+
 /* 在暗黑模式下，灰色气泡为#444 */
 body.dark-mode .chat-bubble.gray {
 	background-color: #444;
@@ -64,40 +71,54 @@ body.dark-mode .chat-bubble.gray {
 
 .input-container {
 	display: flex;
-	align-items: flex-end;
-	flex-wrap: wrap; /* 设置flex-wrap为wrap，使输入框和发送按钮可以换行 */
-	width: 100%; /* 修改宽度为100% */
-	max-width: 800px; /* 设置最大宽度为800px */
-	resize: vertical; /* 设置垂直方向上可以拖动调整大小 */
-	min-height: 50px; /* 设置最小高度为50px */
+	flex-wrap: wrap;
+	width: 100%;
+	max-width: 800px;
+	min-height: 50px;
+	align-items: flex-end; /* 从 flex-start 修改为 flex-end */
+	margin-bottom: 20px;
+	max-height: 30vh;
+	overflow-y: auto;
 }
 
-input[type="text"] {
+.inpDiv {
 	flex-grow: 1;
 	padding: 10px;
-	border: none;
+	border: 1px solid #ccc; /* 添加边框 */
 	border-radius: 5px;
 	margin-right: 5px;
 	background-color: #fff;
 	color: #444;
-	max-width: calc(100% - 100px); /* 设置最大宽度为容器宽度减去发送按钮宽度 */
+	max-width: calc(100% - 100px);
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	display: inline-block;
+	vertical-align: middle;
+	min-height: 40px;
+	transition: background-color 0.3s, color 0.3s, border-color 0.3s;
 }
 
-/* 在暗黑模式下，输入框为黑色 */
-body.dark-mode input[type="text"] {
+/* 在暗黑模式下，输入框边框为深灰色 */
+body.dark-mode .inpDiv {
 	background-color: #444;
 	color: #fff;
+	border-color: #b7b5b5;
 }
 
-button {
-	height: 100%;
+.inpDiv:focus {
+	outline: none; /* 移除蓝色边框 */
+}
+
+  button {
+	height: 40px; /* 从 100% 修改为 40px */
 	padding: 10px;
 	border: none;
 	border-radius: 5px;
 	background-color: #00BFFF;
 	color: white;
 	cursor: pointer;
-	width: 100px; /* 设置宽度为100px */
+	width: 100px;
+	transition: background-color 0.3s, color 0.3s;
 }
 
 /* 添加黑暗模式的样式 */
@@ -106,11 +127,10 @@ button.dark-mode {
 	color: #fff;
 }
 
-/* 修改按钮样式，使它在第二行对齐 */
 .input-container > button {
 	margin-top: 5px;
 	margin-left: 5px;
-	align-self: flex-start;
+	align-self: flex-end; /* 从 flex-start 修改为 flex-end */
 }
 
 #dark-mode-button {
@@ -120,13 +140,22 @@ button.dark-mode {
 	padding: 10px;
 	border: none;
 	border-radius: 5px;
-	background-color: #00BFFF;
+	background-color: rgba(0, 255, 255, 0);
 	color: white;
 	cursor: pointer;
-	height: 40px; /* 添加高度属性 */
+	height: 40px;
+	width: 40px;
+	background-image: url("res/night.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: contain;
+	transition: background-color 0.3s, color 0.3s;
 }
 
-  #dark-mode-button.dark-mode {
+#dark-mode-button.dark-mode {
 	background-color: #333;
-  }
+	background-image: url("res/day.png");
+	background-size: contain;
+}
+
   
