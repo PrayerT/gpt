@@ -68,36 +68,28 @@ function receiveMessage(message) {
 
 // 发送消息给后端的函数
 async function sendMessageToBackend(message) {
-	const requestBody = {
-	  model: "gpt-3.5-turbo", // 根据需要选择适当的模型
-	  messages: [
-		{role: "system", content: "您正在与聊天机器人对话。"},
-		{role: "user", content: message},
-	  ],
-	  temperature: 0.8,
-	  max_tokens: 150, // 或根据需要设置其他值
-	};
-  
-	try {
-	  const response = await fetch(API_URL, {
-		method: "POST",
-		headers: headers,
-		body: JSON.stringify(requestBody),
-	  });
-  
-	  if (response.ok) {
-		const responseData = await response.json();
-		const reply = responseData.choices[0].message.content;
-		receiveMessage(reply);
-	  } else {
-		console.error("Error fetching ChatGPT API:", response.status);
-		receiveMessage("Error fetching ChatGPT API:" + response.status)
-	  }
-	} catch (error) {
-	  console.error("Error fetching ChatGPT API:", error);
-	  receiveMessage("Error fetching ChatGPT API:" + response.status);
-	}
-  }
+    try {
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ message: message }),
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            return data.reply;
+        } else {
+            console.error('Error fetching chat API:', response.status, response.statusText);
+            return `抱歉，出现了一些问题。错误代码：${response.status}，错误信息：${response.statusText}。请稍后再试。`;
+        }
+    } catch (error) {
+        console.error('Error fetching chat API:', error);
+        return `抱歉，出现了一些问题。错误信息：${error.message}。请稍后再试。`;
+    }
+}
+
   
 
 var darkModeButton = document.querySelector("#dark-mode-button");
