@@ -3,7 +3,7 @@ from flask import Flask, render_template, request, jsonify
 import openai
 
 app = Flask(__name__, static_folder='.', template_folder='.')
-openai.api_key = os.getenv("YOUR_OPENAI_API_KEY")
+openai.api_key = "YOUR_OPENAI_API_KEY"
 
 @app.route("/")
 def index():
@@ -21,6 +21,7 @@ def chat():
 
     reply = completion.choices[0].message
     return jsonify(reply=reply)
-
+    
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host='0.0.0.0', debug=True)
+
